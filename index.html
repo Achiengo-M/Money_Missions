@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Money Missions | Save Smart. Level Up.</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#17152B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>💜 Money Missions</h2>
+
+            <nav>
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#">🎯 Savings Missions</a>
+                <a href="#">💰 My Savings</a>
+                <a href="#">💳 Expenses</a>
+                <a href="#">🏆 Rewards</a>
+                <a href="#">📊 Reports</a>
+                <a href="#">⚙️ Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Save smart. Spend wisely.
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Good day, Saver! 👋</h1>
+                    <p>Your financial journey starts here.</p>
+                </div>
+
+                <div class="profile">
+                    <span>⭐ Level 1</span>
+                    <div class="avatar">M</div>
+                </div>
+            </header>
+
+            <!-- WELCOME -->
+            <section class="welcome-card">
+                <div>
+                    <h2>Welcome to Money Missions!</h2>
+                    <p>Every coin saved brings you closer to your dreams.</p>
+                    <button>Explore Missions</button>
+                </div>
+
+                <div class="welcome-icon">🚀</div>
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Total Savings</p>
+                    <h2>KSh 0.00</h2>
+                    <span>💰 Your saved money</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Income</p>
+                    <h2>KSh 0.00</h2>
+                    <span>📈 Money received</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Expenses</p>
+                    <h2>KSh 0.00</h2>
+                    <span>💳 Money spent</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Available Balance</p>
+                    <h2>KSh 0.00</h2>
+                    <span>✨ Your remaining money</span>
+                </div>
+
+            </section>
+
+<!-- TRANSACTION MANAGEMENT -->
+
+<section class="transaction-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>💳 Manage Your Money</h2>
+            <p>Keep track of every coin.</p>
+        </div>
+    </div>
+
+    <div class="transaction-buttons">
+        <button class="income-btn" onclick="openTransactionForm('income')">
+            + Add Income
+        </button>
+
+        <button class="expense-btn" onclick="openTransactionForm('expense')">
+            - Add Expense
+        </button>
+    </div>
+
+    <div class="transaction-form" id="transactionForm">
+
+        <h3 id="formTitle">Add Transaction</h3>
+
+        <form id="moneyForm">
+
+            <label>Amount (KSh)</label>
+            <input type="number" id="amount" min="0.01"
+                   step="0.01" placeholder="Enter amount" required>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Salary">Salary</option>
+                <option value="Business">Business</option>
+                <option value="Allowance">Allowance</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Description</label>
+            <input type="text" id="description"
+                   placeholder="What was this transaction for?">
+
+            <label>Date</label>
+            <input type="date" id="transactionDate" required>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">
+                    Save Transaction
+                </button>
+
+                <button type="button" class="cancel-btn"
+                        onclick="closeTransactionForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- TRANSACTION HISTORY -->
+
+<section class="content-card history-section">
+
+    <h2>📋 Recent Transactions</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionHistory">
+                <tr>
+                    <td colspan="5">No transactions recorded yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<!-- SAVINGS CHALLENGES -->
+
+<section class="content-card challenges-section">
+
+    <div class="section-heading">
+        <h2>🎯 Savings Missions</h2>
+        <p>Turn your savings goals into exciting challenges.</p>
+    </div>
+
+    <div class="challenge-grid">
+
+        <div class="challenge-card">
+            <span class="challenge-icon">🌱</span>
+            <h3>Daily Saver</h3>
+            <p>Save KSh 50 every day for 30 days.</p>
+            <h4>Target: KSh 1,500</h4>
+            <button onclick="startChallenge('daily')">
+                Start Challenge
+            </button>
+        </div>
+
+        <div class="challenge-card">
+            <span class="challenge-icon">🔥</span>
+            <h3>Weekly Warrior</h3>
+            <p>Save KSh 500 every week for 8 weeks.</p>
+            <h4>Target: KSh 4,000</h4>
+            <button onclick="startChallenge('weekly')">
+                Start Challenge
+            </button>
+        </div>
+
+        <div class="challenge-card">
+            <span class="challenge-icon">💎</span>
+            <h3>30-Day Champion</h3>
+            <p>Build a savings habit over 30 days.</p>
+            <h4>Target: KSh 5,000</h4>
+            <button onclick="startChallenge('monthly')">
+                Start Challenge
+            </button>
+        </div>
+
+    </div>
+
+    <div id="activeChallenges">
+
+        <h3>🏆 My Active Challenges</h3>
+
+        <p id="noChallenges">
+            You haven't started any challenges yet.
+        </p>
+
+    </div>
+
+</section>
+<!-- REWARDS AND ACHIEVEMENTS -->
+
+<section class="content-card rewards-section">
+
+    <h2>🏆 Your Achievements</h2>
+    <p>Every saving decision takes you closer to greatness.</p>
+
+    <div class="level-card">
+
+        <div>
+            <span>YOUR CURRENT LEVEL</span>
+            <h2 id="playerLevel">Level 1 - Beginner Saver</h2>
+            <p id="playerXP">0 XP earned</p>
+        </div>
+
+        <div class="level-icon">⭐</div>
+
+    </div>
+
+    <div class="xp-progress">
+        <div id="xpProgressFill"></div>
+    </div>
+
+    <p id="xpNextLevel">100 XP needed for the next level.</p>
+
+    <h3 class="badge-heading">🎖️ My Badges</h3>
+
+    <div class="badges-grid" id="badgesContainer">
+        <p>No badges unlocked yet. Start saving!</p>
+    </div>
+
+</section>
+
+
+            <!-- SAVINGS PROGRESS -->
+            <section class="content-card">
+                <h2>🎯 Your Savings Journey</h2>
+
+                <p>First savings goal</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <p class="progress-text">KSh 0 saved of KSh 5,000</p>
+            </section>
+
+<!-- FINANCIAL REPORTS -->
+
+<section class="content-card reports-section">
+
+    <div class="section-heading">
+        <h2>📊 Financial Reports</h2>
+        <p>Understand your financial habits.</p>
+    </div>
+
+    <div class="report-summary">
+
+        <div class="report-box">
+            <span>Total Income</span>
+            <h3 id="reportIncome">KSh 0.00</h3>
+        </div>
+
+        <div class="report-box">
+            <span>Total Expenses</span>
+            <h3 id="reportExpenses">KSh 0.00</h3>
+        </div>
+
+        <div class="report-box">
+            <span>Net Balance</span>
+            <h3 id="reportBalance">KSh 0.00</h3>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+        <h3>Income vs Expenses</h3>
+        <canvas id="incomeExpenseChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Spending by Category</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+</section>
+<!-- SETTINGS -->
+<section class="content-card settings-section" id="settings">
+
+    <div class="section-heading">
+        <h2>⚙️ Settings</h2>
+        <p>Manage your Money Missions account and data.</p>
+    </div>
+
+    <div class="settings-option">
+        <div>
+            <h3>📥 Backup Your Data</h3>
+            <p>Download your savings, transactions, challenges and rewards.</p>
+        </div>
+        <button class="settings-btn" onclick="exportData()">
+            Download Backup
+        </button>
+    </div>
+
+    <div class="settings-option">
+        <div>
+            <h3>📤 Restore Your Data</h3>
+            <p>Restore your progress using a previously downloaded backup.</p>
+        </div>
+
+        <input type="file" id="restoreFile" accept=".json">
+        <button class="settings-btn" onclick="restoreData()">
+            Restore Backup
+        </button>
+    </div>
+
+    <div class="settings-option danger-option">
+        <div>
+            <h3>🗑️ Reset Application</h3>
+            <p>Delete all locally stored Money Missions data.</p>
+        </div>
+
+        <button class="settings-btn danger-btn" onclick="resetAppData()">
+            Reset App
+        </button>
+    </div>
+
+</section>
+
+
+            <!-- DAILY MISSION -->
+            <section class="content-card mission-card">
+                <h2>🔥 Today's Mission</h2>
+
+                <h3>Save KSh 50 Today</h3>
+
+                <p>Small steps today. Bigger financial freedom tomorrow.</p>
+
+                <button>Start Mission</button>
+            </section>
+
+            <footer>
+                © 2026 Money Missions. Your money, your mission.
+            </footer>
+
+        </main>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

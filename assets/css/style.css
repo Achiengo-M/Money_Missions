@@ -1,0 +1,790 @@
+
+/* =================================
+   MONEY MISSIONS - MAIN STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #F4F2FA;
+    color: #25213A;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #17152B;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 45px;
+    color: #B99AFF;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #C7C2D8;
+    padding: 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #7655D9;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 12px;
+    color: #A49DBD;
+    padding-top: 30px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #888398;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile span {
+    background: #E9E2FF;
+    color: #7655D9;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    background: #7655D9;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* WELCOME CARD */
+
+.welcome-card {
+    background: linear-gradient(120deg, #7655D9, #30245F);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.welcome-card h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    color: #E4DCFF;
+    margin-bottom: 22px;
+}
+
+.welcome-card button,
+.mission-card button {
+    background: #35C98A;
+    color: #172B25;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(35, 25, 70, 0.04);
+}
+
+.summary-card p {
+    color: #858095;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.summary-card h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.summary-card span {
+    color: #35A979;
+    font-size: 12px;
+}
+
+/* CONTENT CARDS */
+
+.content-card {
+    background: white;
+    padding: 27px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(35, 25, 70, 0.04);
+}
+
+.content-card h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.content-card > p {
+    color: #858095;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* PROGRESS BAR */
+
+.progress-bar {
+    height: 12px;
+    background: #EDEAF4;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #35C98A;
+    border-radius: 20px;
+}
+
+.progress-text {
+    font-size: 13px;
+}
+
+/* MISSION */
+
+.mission-card {
+    border-left: 5px solid #7655D9;
+}
+
+.mission-card h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.mission-card p {
+    margin-bottom: 20px;
+    color: #858095;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #9993A9;
+    font-size: 12px;
+    padding: 25px 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .profile {
+        gap: 7px;
+    }
+
+    .profile span {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .welcome-card {
+        padding: 23px;
+    }
+
+    .welcome-card h2 {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        font-size: 40px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .summary-card h2 {
+        font-size: 17px;
+    }
+
+    .summary-card p {
+        font-size: 12px;
+    }
+
+    .content-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TRANSACTION MANAGEMENT */
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #858095;
+    font-size: 14px;
+}
+
+.transaction-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.transaction-buttons button,
+.form-actions button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.income-btn {
+    background: #35C98A;
+    color: #172B25;
+}
+
+.expense-btn {
+    background: #F5D9DE;
+    color: #B8324A;
+}
+
+.transaction-form {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(35,25,70,0.05);
+}
+
+.transaction-form h3 {
+    margin-bottom: 20px;
+}
+
+.transaction-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.transaction-form input,
+.transaction-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DED9E9;
+    border-radius: 8px;
+    outline: none;
+    background: #FAF9FC;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+    border-color: #7655D9;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.save-btn {
+    background: #7655D9;
+    color: white;
+}
+
+.cancel-btn {
+    background: #EDEAF4;
+    color: #39334C;
+}
+
+/* TRANSACTION TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-section table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.history-section th,
+.history-section td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #EEEAF4;
+    font-size: 13px;
+}
+
+.history-section th {
+    color: #858095;
+    background: #FAF9FC;
+}
+
+.income-text {
+    color: #229B68;
+    font-weight: bold;
+}
+
+.expense-text {
+    color: #D14D65;
+    font-weight: bold;
+}
+/* SAVINGS CHALLENGES */
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.challenge-card {
+    background: #FAF9FC;
+    border: 1px solid #EEEAF4;
+    padding: 23px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.challenge-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(35,25,70,0.08);
+}
+
+.challenge-icon {
+    font-size: 35px;
+}
+
+.challenge-card h3 {
+    margin: 15px 0 10px;
+}
+
+.challenge-card p {
+    color: #858095;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.challenge-card h4 {
+    color: #7655D9;
+    margin-bottom: 18px;
+}
+
+.challenge-card button {
+    width: 100%;
+    padding: 12px;
+    background: #7655D9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.challenge-card button:hover {
+    background: #5D40B6;
+}
+
+#activeChallenges {
+    margin-top: 35px;
+}
+
+#activeChallenges h3 {
+    margin-bottom: 20px;
+}
+
+.active-challenge {
+    padding: 20px;
+    background: #F4F0FF;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.challenge-progress {
+    height: 10px;
+    background: #DDD5F2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.challenge-progress-fill {
+    height: 100%;
+    background: #35C98A;
+}
+
+.contribute-btn {
+    background: #35C98A;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media (max-width: 850px) {
+    .challenge-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* REWARDS SYSTEM */
+
+.rewards-section > p {
+    color: #858095;
+    margin: 12px 0 20px;
+}
+
+.level-card {
+    background: linear-gradient(120deg, #30245F, #7655D9);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.level-card span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #D8CCFF;
+}
+
+.level-card h2 {
+    margin: 10px 0;
+}
+
+.level-card p {
+    color: #E4DCFF;
+}
+
+.level-icon {
+    font-size: 50px;
+}
+
+.xp-progress {
+    background: #EDEAF4;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+}
+
+#xpProgressFill {
+    height: 100%;
+    width: 0%;
+    background: #35C98A;
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+#xpNextLevel {
+    color: #858095;
+    font-size: 13px;
+}
+
+.badge-heading {
+    margin: 30px 0 20px;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.badge {
+    background: #FAF9FC;
+    border: 1px solid #EEEAF4;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.badge-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.badge h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.badge p {
+    font-size: 11px;
+    color: #858095;
+}
+
+@media (max-width: 550px) {
+    .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* FINANCIAL REPORTS*/
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.report-box {
+    background: #FAF9FC;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.report-box span {
+    color: #858095;
+    font-size: 13px;
+}
+
+.report-box h3 {
+    margin: 12px;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.chart-container {
+    background: #FAF9FC;
+    padding: 20px;
+    border-radius: 14px;
+    margin: 25px 0;
+    min-height: 300px;
+}
+
+.chart-container h3 {
+    margin-bottom: 20px;
+}
+
+.chart-container canvas {
+    max-height: 280px;
+}
+
+@media (max-width: 600px) {
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+}
+/* SETTINGS */
+
+.settings-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    margin: 18px 0;
+    background: #FAF9FC;
+    border-radius: 14px;
+    flex-wrap: wrap;
+}
+
+.settings-option h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+    color: #17152B;
+}
+
+.settings-option p {
+    font-size: 13px;
+    color: #858095;
+    margin: 0;
+}
+
+.settings-btn {
+    background: #7655D9;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.settings-btn:hover {
+    opacity: 0.85;
+}
+
+.danger-option {
+    border: 1px solid #F2C5CC;
+}
+
+.danger-btn {
+    background: #D14D65;
+}
+
+@media(max-width: 600px) {
+    .settings-option {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-btn {
+        width: 100%;
+    }
+}
